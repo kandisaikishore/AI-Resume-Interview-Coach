@@ -36,7 +36,7 @@ jobs:
         run: |
           set -e
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          if find . -maxdepth 2 -type f \\( -name 'test_*.py' -o -name '*_test.py' \\) -print -quit | grep -q .; then pip install pytest; pytest -q
+          if find . -maxdepth 2 -type f -name 'test_*.py' -print -quit | grep -q . || find . -maxdepth 2 -type f -name '*_test.py' -print -quit | grep -q .; then pip install pytest; pytest -q
           else echo "No Python test files found."; fi
       - name: Node tests and build
         shell: bash
