@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Toaster } from '@/components/ui/sonner';
 import { FileText, MessageSquare, Download, Sparkles, Github, Coffee } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { loadResumeData, saveResumeData } from './services/resumeStorage';
 
 const INITIAL_DATA: ResumeData = {
   personalInfo: {
@@ -30,13 +31,12 @@ const INITIAL_DATA: ResumeData = {
 
 export default function App() {
   const [resumeData, setResumeData] = useState<ResumeData>(() => {
-    const saved = localStorage.getItem('resume-data');
-    return saved ? JSON.parse(saved) : INITIAL_DATA;
+    return loadResumeData(() => window.localStorage, INITIAL_DATA);
   });
   const [activeTab, setActiveTab] = useState('builder');
 
   useEffect(() => {
-    localStorage.setItem('resume-data', JSON.stringify(resumeData));
+    saveResumeData(() => window.localStorage, resumeData);
   }, [resumeData]);
 
   const handleDownload = () => {
